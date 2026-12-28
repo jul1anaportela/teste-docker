@@ -11,7 +11,7 @@
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+      overflow-x: hidden; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
       background: var(--mar); color: var(--tinta); text-align: center;
       font-family: "Trebuchet MS", system-ui, sans-serif;
     }
@@ -37,7 +37,9 @@
     <p>(Se não foi de primeira, ninguém precisa saber.)</p>
     <ul>
       <li>✅ Contêiner no ar</li>
-      <li>✅ Nginx trabalhando sem reclamar</li>
+      <li>✅ VPS acordada e pagando o próprio aluguel</li>
+      <li>✅ Dokploy fez o deploy sem drama</li>
+      <li>✅ Traefik guiando o trânsito sem buzinar</li>
       <li>✅ “Na minha máquina funciona” agora vale no servidor</li>
       <li>☕ Café do responsável: nível crítico</li>
     </ul>
@@ -53,7 +55,22 @@
       "🐛 Nenhum bug à vista. Eles estão só escondidos."
     ];
     let i = 0;
+    function soltarConfete() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const cores = ["#ffb627", "#ff5d73", "#2ec4b6", "#7b61ff", "#3a86ff"];
+      for (let n = 0; n < 150; n++) {
+        const c = document.createElement("span");
+        c.style.cssText = `position:fixed;top:-20px;left:${Math.random() * 100}vw;width:8px;height:14px;background:${cores[n % cores.length]};pointer-events:none`;
+        document.body.appendChild(c);
+        c.animate(
+          [{ transform: "translate(0, 0) rotate(0)" },
+           { transform: `translate(${Math.random() * 200 - 100}px, ${innerHeight + 40}px) rotate(${Math.random() * 1080}deg)` }],
+          { duration: 1800 + Math.random() * 1800, delay: Math.random() * 400, fill: "backwards" }
+        ).onfinish = () => c.remove();
+      }
+    }
     document.getElementById("botao").addEventListener("click", () => {
+      soltarConfete();
       document.getElementById("frase").textContent = frases[i++ % frases.length];
     });
   </script>
